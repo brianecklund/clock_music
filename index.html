@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clock Grid Sound</title>
+<link as="font" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&amp;display=swap" rel="preload" type="font/woff2"/>
+<link href="styles.css" rel="stylesheet">
+</link></head>
+<body>
+<div class="top-bar">
+<div class="info">ClockMusic</div>
+<div id="clockTime"></div>
+<button id="muteToggle">Mute</button>
+</div>
+<div class="main-content">
+<div class="grid-wrapper"><canvas height="1000" id="gridCanvas" width="1000"></canvas></div>
+<div class="controls-container">
+<div class="controls-grid">
+<div>
+<label for="keySelect">Key:</label>
+<select id="keySelect">
+<option value="C">C</option>
+<option value="D">D</option>
+<option value="E">E</option>
+<option value="F">F</option>
+<option value="G">G</option>
+<option value="A">A</option>
+<option value="B">B</option>
+</select>
+</div>
+<div>
+<label for="speedInput">Speed (BPM):</label>
+<div style="display:flex;gap:10px;align-items:center;">
+<input id="speedInput" max="200" min="1" style="flex:1;padding:10px;" type="number"/>
+<select id="bpmSelect" style="width:100px;">
+<option value="1">1 BPM</option>
+<option value="2">2 BPM</option>
+<option value="3">3 BPM</option>
+<option value="4">4 BPM</option>
+<option value="5">5 BPM</option>
+<option value="6">6 BPM</option>
+<option value="7">7 BPM</option>
+<option value="8">8 BPM</option>
+<option value="9">9 BPM</option>
+<option value="10">10 BPM</option>
+<option value="11">11 BPM</option>
+<option value="12">12 BPM</option>
+<option value="13">13 BPM</option>
+<option value="14">14 BPM</option>
+<option value="15">15 BPM</option>
+<option value="16">16 BPM</option>
+<option value="17">17 BPM</option>
+<option value="18">18 BPM</option>
+<option value="19">19 BPM</option>
+<option value="20">20 BPM</option>
+<option value="21">21 BPM</option>
+<option value="22">22 BPM</option>
+<option value="23">23 BPM</option>
+<option value="24">24 BPM</option>
+<option value="25">25 BPM</option>
+<option value="26">26 BPM</option>
+<option value="27">27 BPM</option>
+<option value="28">28 BPM</option>
+<option value="29">29 BPM</option>
+<option value="30">30 BPM</option>
+<option value="31">31 BPM</option>
+<option value="32">32 BPM</option>
+<option value="33">33 BPM</option>
+<option value="34">34 BPM</option>
+<option value="35">35 BPM</option>
+<option value="36">36 BPM</option>
+<option value="37">37 BPM</option>
+<option value="38">38 BPM</option>
+<option value="39">39 BPM</option>
+<option value="40">40 BPM</option>
+<option value="41">41 BPM</option>
+<option value="42">42 BPM</option>
+<option value="43">43 BPM</option>
+<option value="44">44 BPM</option>
+<option value="45">45 BPM</option>
+<option value="46">46 BPM</option>
+<option value="47">47 BPM</option>
+<option value="48">48 BPM</option>
+<option value="49">49 BPM</option>
+<option value="50">50 BPM</option>
+<option value="51">51 BPM</option>
+<option value="52">52 BPM</option>
+<option value="53">53 BPM</option>
+<option value="54">54 BPM</option>
+<option value="55">55 BPM</option>
+<option value="56">56 BPM</option>
+<option value="57">57 BPM</option>
+<option value="58">58 BPM</option>
+<option value="59">59 BPM</option>
+<option value="60">60 BPM</option>
+<option value="61">61 BPM</option>
+<option value="62">62 BPM</option>
+<option value="63">63 BPM</option>
+<option value="64">64 BPM</option>
+<option value="65">65 BPM</option>
+<option value="66">66 BPM</option>
+<option value="67">67 BPM</option>
+<option value="68">68 BPM</option>
+<option value="69">69 BPM</option>
+<option value="70">70 BPM</option>
+<option value="71">71 BPM</option>
+<option value="72">72 BPM</option>
+<option value="73">73 BPM</option>
+<option value="74">74 BPM</option>
+<option value="75">75 BPM</option>
+<option value="76">76 BPM</option>
+<option value="77">77 BPM</option>
+<option value="78">78 BPM</option>
+<option value="79">79 BPM</option>
+<option value="80">80 BPM</option>
+<option value="81">81 BPM</option>
+<option value="82">82 BPM</option>
+<option value="83">83 BPM</option>
+<option value="84">84 BPM</option>
+<option value="85">85 BPM</option>
+<option value="86">86 BPM</option>
+<option value="87">87 BPM</option>
+<option value="88">88 BPM</option>
+<option value="89">89 BPM</option>
+<option value="90">90 BPM</option>
+<option value="91">91 BPM</option>
+<option value="92">92 BPM</option>
+<option value="93">93 BPM</option>
+<option value="94">94 BPM</option>
+<option value="95">95 BPM</option>
+<option value="96">96 BPM</option>
+<option value="97">97 BPM</option>
+<option value="98">98 BPM</option>
+<option value="99">99 BPM</option>
+<option value="100">100 BPM</option>
+<option value="101">101 BPM</option>
+<option value="102">102 BPM</option>
+<option value="103">103 BPM</option>
+<option value="104">104 BPM</option>
+<option value="105">105 BPM</option>
+<option value="106">106 BPM</option>
+<option value="107">107 BPM</option>
+<option value="108">108 BPM</option>
+<option value="109">109 BPM</option>
+<option value="110">110 BPM</option>
+<option value="111">111 BPM</option>
+<option value="112">112 BPM</option>
+<option value="113">113 BPM</option>
+<option value="114">114 BPM</option>
+<option value="115">115 BPM</option>
+<option value="116">116 BPM</option>
+<option value="117">117 BPM</option>
+<option value="118">118 BPM</option>
+<option value="119">119 BPM</option>
+<option value="120">120 BPM</option>
+<option value="121">121 BPM</option>
+<option value="122">122 BPM</option>
+<option value="123">123 BPM</option>
+<option value="124">124 BPM</option>
+<option value="125">125 BPM</option>
+<option value="126">126 BPM</option>
+<option value="127">127 BPM</option>
+<option value="128">128 BPM</option>
+<option value="129">129 BPM</option>
+<option value="130">130 BPM</option>
+<option value="131">131 BPM</option>
+<option value="132">132 BPM</option>
+<option value="133">133 BPM</option>
+<option value="134">134 BPM</option>
+<option value="135">135 BPM</option>
+<option value="136">136 BPM</option>
+<option value="137">137 BPM</option>
+<option value="138">138 BPM</option>
+<option value="139">139 BPM</option>
+<option value="140">140 BPM</option>
+<option value="141">141 BPM</option>
+<option value="142">142 BPM</option>
+<option value="143">143 BPM</option>
+<option value="144">144 BPM</option>
+<option value="145">145 BPM</option>
+<option value="146">146 BPM</option>
+<option value="147">147 BPM</option>
+<option value="148">148 BPM</option>
+<option value="149">149 BPM</option>
+<option value="150">150 BPM</option>
+<option value="151">151 BPM</option>
+<option value="152">152 BPM</option>
+<option value="153">153 BPM</option>
+<option value="154">154 BPM</option>
+<option value="155">155 BPM</option>
+<option value="156">156 BPM</option>
+<option value="157">157 BPM</option>
+<option value="158">158 BPM</option>
+<option value="159">159 BPM</option>
+<option value="160">160 BPM</option>
+<option value="161">161 BPM</option>
+<option value="162">162 BPM</option>
+<option value="163">163 BPM</option>
+<option value="164">164 BPM</option>
+<option value="165">165 BPM</option>
+<option value="166">166 BPM</option>
+<option value="167">167 BPM</option>
+<option value="168">168 BPM</option>
+<option value="169">169 BPM</option>
+<option value="170">170 BPM</option>
+<option value="171">171 BPM</option>
+<option value="172">172 BPM</option>
+<option value="173">173 BPM</option>
+<option value="174">174 BPM</option>
+<option value="175">175 BPM</option>
+<option value="176">176 BPM</option>
+<option value="177">177 BPM</option>
+<option value="178">178 BPM</option>
+<option value="179">179 BPM</option>
+<option value="180">180 BPM</option>
+<option value="181">181 BPM</option>
+<option value="182">182 BPM</option>
+<option value="183">183 BPM</option>
+<option value="184">184 BPM</option>
+<option value="185">185 BPM</option>
+<option value="186">186 BPM</option>
+<option value="187">187 BPM</option>
+<option value="188">188 BPM</option>
+<option value="189">189 BPM</option>
+<option value="190">190 BPM</option>
+<option value="191">191 BPM</option>
+<option value="192">192 BPM</option>
+<option value="193">193 BPM</option>
+<option value="194">194 BPM</option>
+<option value="195">195 BPM</option>
+<option value="196">196 BPM</option>
+<option value="197">197 BPM</option>
+<option value="198">198 BPM</option>
+<option value="199">199 BPM</option>
+<option value="200">200 BPM</option>
+</select>
+</div>
+</div>
+<div>
+<label for="gridSizeSelect">Grid Size:</label>
+<select id="gridSizeSelect">
+<option value="2">2x2</option>
+<option value="3">3x3</option>
+<option value="4">4x4</option>
+<option selected="" value="5">5x5</option>
+<option value="6">6x6</option>
+<option value="7">7x7</option>
+<option value="8">8x8</option>
+</select>
+</div>
+<button class="toggle-btn full-width" id="randomSpeedToggle">Randomize Speed</button>
+<button class="toggle-btn full-width" id="randomDirectionToggle">Randomize Direction</button>
+<button class="toggle-btn full-width" id="chordToggle">Chords</button>
+</div>
+</div>
+<script src="script.js"></script>
+</div></body>
+</html>
